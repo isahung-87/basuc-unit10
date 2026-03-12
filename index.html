@@ -24,62 +24,63 @@
         }
         .is-flipped { transform: rotateY(180deg); }
 
-        /* 玻璃擬態風格 */
         .glass-morphism {
             background: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.3);
         }
 
-        /* 震動動畫 */
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             25% { transform: translateX(-5px); }
             75% { transform: translateX(5px); }
         }
         .animate-shake { animation: shake 0.2s ease-in-out 0s 2; }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body class="bg-slate-50 min-h-screen text-slate-800 pb-12">
 
-    <!-- Browser Compatibility Warning -->
+    <!-- Compatibility Warning -->
     <div id="compat-warning" class="hidden fixed inset-0 z-[9999] bg-black/80 flex items-center justify-center p-6 text-center text-white">
         <div class="bg-white text-slate-900 p-8 rounded-2xl shadow-2xl max-w-sm">
             <i class="fas fa-exclamation-triangle text-amber-500 text-5xl mb-4"></i>
-            <h2 class="text-xl font-bold mb-2">瀏覽器不支援 (Unsupported Browser)</h2>
-            <p class="text-sm text-slate-600 mb-4">
-                請使用 Chrome 或 Safari 瀏覽器以確保語音功能正常運作。如果您是在 LINE 中開啟，請點擊右上角並選擇「使用瀏覽器開啟」。
-            </p>
+            <h2 class="text-xl font-bold mb-2">瀏覽器支援提示</h2>
+            <p class="text-sm text-slate-600 mb-4">請使用 Chrome 或 Safari 瀏覽器以確保語音功能正常運作。如果在 LINE 中，請選擇「使用瀏覽器開啟」。</p>
             <button onclick="document.getElementById('compat-warning').classList.add('hidden')" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold">了解</button>
         </div>
     </div>
 
-    <!-- Header & Progress -->
+    <!-- Header -->
     <header class="sticky top-0 z-50 glass-morphism shadow-sm px-4 pt-safe-top">
         <div class="max-w-4xl mx-auto py-4 flex flex-col gap-3">
             <div class="flex justify-between items-center">
-                <h1 class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                    核單Basic Unit 10
-                </h1>
+                <h1 class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">核單Basic Unit 10</h1>
                 <div class="flex bg-slate-200 p-1 rounded-lg">
                     <button onclick="setStage(1)" id="btn-stage-1" class="px-4 py-1 text-xs font-bold rounded-md transition-all">Stage 1</button>
                     <button onclick="setStage(2)" id="btn-stage-2" class="px-4 py-1 text-xs font-bold rounded-md transition-all">Stage 2</button>
                 </div>
             </div>
-            
-            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-                <div id="main-progress" class="bg-blue-600 h-full transition-all duration-500 w-0"></div>
+            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden shadow-inner">
+                <div id="main-progress" class="bg-blue-600 h-full transition-all duration-700 w-0"></div>
             </div>
             <div class="flex justify-between text-[10px] text-slate-400 font-bold tracking-wider uppercase">
                 <span id="progress-text">Progress: 0%</span>
-                <span>Learning Stats</span>
+                <span>學習狀態 Stats</span>
             </div>
         </div>
     </header>
 
     <main class="max-w-4xl mx-auto p-4 pt-6 space-y-8">
         <!-- Navigation Tabs -->
-        <nav class="flex justify-around bg-white p-2 rounded-2xl shadow-sm">
+        <nav class="flex justify-around bg-white p-2 rounded-2xl shadow-sm border border-slate-100">
             <button onclick="switchTab('study')" class="tab-btn active flex-1 py-3 text-sm font-bold flex flex-col items-center gap-1 text-blue-600" data-tab="study">
                 <i class="fas fa-book-open"></i> 學習 Study
             </button>
@@ -94,28 +95,25 @@
         <!-- Tab: Study -->
         <section id="tab-study" class="tab-content space-y-6">
             <div class="flex flex-col items-center gap-6">
-                <!-- Flashcard -->
                 <div class="perspective-1000 w-full max-w-sm aspect-[3/4] cursor-pointer" onclick="flipCard()">
-                    <div id="flashcard-inner" class="flip-card-inner relative w-full h-full shadow-xl rounded-3xl overflow-visible">
-                        <!-- Front (English) -->
+                    <div id="flashcard-inner" class="flip-card-inner relative w-full h-full shadow-xl rounded-3xl">
                         <div class="backface-hidden absolute inset-0 bg-white rounded-3xl flex flex-col items-center justify-center p-8 border-2 border-slate-100">
                             <span id="card-pos" class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-bold mb-4"></span>
-                            <h2 id="card-en" class="text-4xl font-bold text-slate-800 text-center mb-2">Word</h2>
-                            <p id="card-phonetic" class="text-slate-400 font-mono italic mb-6">/phonetic/</p>
-                            <div class="text-slate-300 text-xs animate-pulse">點擊翻面 Click to flip</div>
+                            <h2 id="card-en" class="text-5xl font-bold text-slate-800 text-center mb-2">Word</h2>
+                            <p id="card-phonetic" class="text-slate-400 font-mono italic mb-6"></p>
+                            <div class="text-slate-300 text-xs animate-pulse font-medium">點擊翻面 Click to flip</div>
                         </div>
-                        <!-- Back (Chinese & Usage) -->
-                        <div class="backface-hidden absolute inset-0 bg-blue-600 rotate-y-180 rounded-3xl flex flex-col p-8 text-white">
+                        <div class="backface-hidden absolute inset-0 bg-blue-600 rotate-y-180 rounded-3xl flex flex-col p-8 text-white shadow-2xl">
                             <div class="h-full flex flex-col justify-center overflow-y-auto">
-                                <h3 id="card-zh" class="text-3xl font-bold mb-6 text-center">中文解釋</h3>
-                                <div class="space-y-4">
+                                <h3 id="card-zh" class="text-3xl font-bold mb-8 text-center">中文解釋</h3>
+                                <div class="space-y-6">
                                     <div>
-                                        <p class="text-xs font-bold text-blue-200 uppercase mb-1">搭配詞/用法 (Phrases)</p>
-                                        <ul id="card-phrases" class="text-sm space-y-1 list-disc pl-4"></ul>
+                                        <p class="text-sm font-bold text-blue-200 uppercase mb-3 tracking-widest border-b border-blue-400/30 pb-1">搭配詞/用法 (Phrases)</p>
+                                        <ul id="card-phrases" class="text-lg font-bold space-y-2 list-disc pl-6 leading-relaxed"></ul>
                                     </div>
                                     <div class="hidden sm:block">
-                                        <p class="text-xs font-bold text-blue-200 uppercase mb-1">例句 (Example)</p>
-                                        <p id="card-example" class="text-sm italic"></p>
+                                        <p class="text-sm font-bold text-blue-200 uppercase mb-2 tracking-widest border-b border-blue-400/30 pb-1">例句 (Example)</p>
+                                        <p id="card-example" class="text-base italic leading-relaxed text-blue-50"></p>
                                     </div>
                                 </div>
                             </div>
@@ -123,24 +121,22 @@
                     </div>
                 </div>
 
-                <!-- Interaction Tools -->
                 <div class="flex gap-4 w-full max-w-sm">
-                    <button onclick="speakCurrentWord(event)" class="flex-1 bg-white p-4 rounded-2xl shadow-sm border border-slate-200 hover:bg-blue-50 transition-colors flex flex-col items-center gap-2">
-                        <i class="fas fa-volume-up text-blue-600 text-xl"></i>
-                        <span class="text-[10px] font-bold text-slate-500 uppercase">發音 Listen</span>
+                    <button onclick="speakCurrentWord(event)" class="flex-1 bg-white p-4 rounded-2xl shadow-sm border border-slate-200 hover:bg-blue-50 transition-all flex flex-col items-center gap-2">
+                        <i class="fas fa-volume-up text-blue-600 text-2xl"></i>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">發音 Listen</span>
                     </button>
-                    <button onclick="startRecognition(event)" id="record-btn" class="flex-1 bg-white p-4 rounded-2xl shadow-sm border border-slate-200 hover:bg-blue-50 transition-colors flex flex-col items-center gap-2 relative overflow-hidden">
-                        <i class="fas fa-microphone text-rose-600 text-xl"></i>
-                        <span class="text-[10px] font-bold text-slate-500 uppercase">跟讀 Speak</span>
+                    <button onclick="startRecognition(event)" id="record-btn" class="flex-1 bg-white p-4 rounded-2xl shadow-sm border border-slate-200 hover:bg-rose-50 transition-all flex flex-col items-center gap-2 relative overflow-hidden">
+                        <i class="fas fa-microphone text-rose-600 text-2xl"></i>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">跟讀 Speak</span>
                         <div id="record-pulse" class="hidden absolute inset-0 bg-rose-500/10 animate-ping"></div>
                     </button>
                 </div>
 
-                <!-- Controls -->
                 <div class="flex justify-between items-center w-full max-w-sm pt-4">
-                    <button onclick="prevWord()" class="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 disabled:opacity-30" id="btn-prev"><i class="fas fa-arrow-left"></i></button>
-                    <span id="card-index" class="font-bold text-slate-400">1 / 9</span>
-                    <button onclick="nextWord()" class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-white" id="btn-next"><i class="fas fa-arrow-right"></i></button>
+                    <button onclick="prevWord()" class="w-14 h-14 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 disabled:opacity-30 shadow-sm" id="btn-prev"><i class="fas fa-arrow-left"></i></button>
+                    <span id="card-index" class="font-bold text-slate-500 text-lg">1 / 9</span>
+                    <button onclick="nextWord()" class="w-14 h-14 rounded-full bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-100" id="btn-next"><i class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
         </section>
@@ -148,38 +144,28 @@
         <!-- Tab: Game -->
         <section id="tab-game" class="tab-content hidden space-y-6">
             <div id="game-menu" class="grid grid-cols-1 gap-4">
-                <div onclick="startGame(1)" class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-6 cursor-pointer hover:border-blue-500 transition-all">
-                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 text-2xl">
+                <div onclick="startGame(1)" class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-6 cursor-pointer hover:border-blue-500 transition-all group">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 text-2xl group-hover:scale-110">
                         <i class="fas fa-bolt"></i>
                     </div>
-                    <div>
-                        <h3 class="font-bold">Level 1 眼明手快</h3>
-                        <p class="text-xs text-slate-400">快速選擇正確的中文解釋 (10題)</p>
-                    </div>
+                    <div><h3 class="font-bold text-lg">Level 1 眼明手快</h3><p class="text-xs text-slate-400">大字級快速選擇 (10題)</p></div>
                 </div>
-                <div onclick="startGame(2)" class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-6 cursor-pointer hover:border-indigo-500 transition-all">
-                    <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-600 text-2xl">
+                <div onclick="startGame(2)" class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-6 cursor-pointer hover:border-indigo-500 transition-all group">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-600 text-2xl group-hover:scale-110">
                         <i class="fas fa-clone"></i>
                     </div>
-                    <div>
-                        <h3 class="font-bold">Level 2 記憶配對</h3>
-                        <p class="text-xs text-slate-400">英中配對翻牌練習</p>
-                    </div>
+                    <div><h3 class="font-bold text-lg">Level 2 記憶配對</h3><p class="text-xs text-slate-400">英中配對消除 (計分制)</p></div>
                 </div>
-                <div onclick="startGame(3)" class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-6 cursor-pointer hover:border-emerald-500 transition-all">
-                    <div class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-600 text-2xl">
+                <div onclick="startGame(3)" class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-6 cursor-pointer hover:border-emerald-500 transition-all group">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-600 text-2xl group-hover:scale-110">
                         <i class="fas fa-keyboard"></i>
                     </div>
-                    <div>
-                        <h3 class="font-bold">Level 3 拼字大師</h3>
-                        <p class="text-xs text-slate-400">根據中文解釋與聲音拼寫單字</p>
-                    </div>
+                    <div><h3 class="font-bold text-lg">Level 3 拼字大師</h3><p class="text-xs text-slate-400">聽力與拼寫練習</p></div>
                 </div>
             </div>
 
-            <!-- Game Arena (Container for active games) -->
-            <div id="game-arena" class="hidden bg-white p-6 rounded-3xl shadow-xl min-h-[450px] relative">
-                <button onclick="exitGame()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i class="fas fa-times text-xl"></i></button>
+            <div id="game-arena" class="hidden bg-white p-6 rounded-3xl shadow-xl min-h-[500px] relative border border-slate-100">
+                <button onclick="exitGame()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600"><i class="fas fa-times text-2xl"></i></button>
                 <div id="arena-content" class="h-full flex flex-col justify-center"></div>
             </div>
         </section>
@@ -187,49 +173,45 @@
         <!-- Tab: Log -->
         <section id="tab-log" class="tab-content hidden space-y-6">
             <div class="grid grid-cols-2 gap-4 text-center">
-                <div class="bg-blue-600 p-4 rounded-2xl text-white shadow-lg shadow-blue-200">
-                    <div id="stat-learned" class="text-2xl font-bold">0</div>
-                    <div class="text-[10px] uppercase font-bold opacity-80 tracking-widest">已學習 Learned</div>
+                <div class="bg-blue-600 p-6 rounded-3xl text-white shadow-lg shadow-blue-200">
+                    <div id="stat-learned" class="text-3xl font-bold">0</div>
+                    <div class="text-[10px] uppercase font-bold opacity-80 mt-1 tracking-widest">已學習 Learned</div>
                 </div>
-                <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
-                    <div id="stat-accuracy" class="text-2xl font-bold text-slate-800">0%</div>
-                    <div class="text-[10px] uppercase font-bold text-slate-400 tracking-widest">平均準確率 Accuracy</div>
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                    <div id="stat-accuracy" class="text-3xl font-bold text-slate-800">0%</div>
+                    <div class="text-[10px] uppercase font-bold text-slate-400 mt-1 tracking-widest">總進度 Progress</div>
                 </div>
             </div>
-
             <div class="bg-white rounded-3xl shadow-sm p-6 border border-slate-50">
                 <div class="flex justify-between items-center mb-6">
-                    <h3 class="font-bold text-lg">我的單字進度庫</h3>
-                    <button onclick="resetAllData()" class="text-rose-500 text-xs font-bold uppercase tracking-wider hover:bg-rose-50 px-3 py-1 rounded-full transition-colors"><i class="fas fa-trash-alt mr-1"></i>重置紀錄</button>
+                    <h3 class="font-bold text-xl">學習紀錄明細</h3>
+                    <button onclick="resetAllData()" class="text-rose-500 text-xs font-bold uppercase tracking-wider hover:bg-rose-50 px-4 py-2 rounded-full transition-all">重置紀錄</button>
                 </div>
-                <div id="log-list" class="space-y-3">
-                    <!-- List items added by JS -->
-                </div>
+                <div id="log-list" class="space-y-3"></div>
             </div>
         </section>
     </main>
 
-    <!-- UI: Score Modal -->
+    <!-- Score Modal -->
     <div id="score-modal" class="hidden fixed inset-0 z-[100] bg-slate-900/80 flex items-center justify-center p-6 backdrop-blur-md">
         <div class="bg-white w-full max-w-sm rounded-[2.5rem] p-10 text-center animate-bounce-in shadow-2xl">
             <div id="modal-emoji" class="text-7xl mb-6">🏆</div>
-            <h2 id="modal-title" class="text-2xl font-bold mb-3 text-slate-800">太棒了！</h2>
+            <h2 id="modal-title" class="text-2xl font-bold mb-3">太棒了！</h2>
             <p id="modal-score" class="text-blue-600 font-bold text-5xl mb-6">Score: 100</p>
-            <p id="modal-msg" class="text-slate-500 text-sm mb-8 italic">你是真正的拼字大師！</p>
-            <button onclick="closeModal()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-2xl font-bold shadow-lg shadow-blue-200 transition-all">繼續學習 Keep Learning</button>
+            <p id="modal-msg" class="text-slate-500 text-base mb-8 italic">你是真正的學習大師！</p>
+            <button onclick="closeModal()" class="w-full bg-blue-600 text-white py-5 rounded-2xl font-bold text-lg shadow-lg">繼續學習 Keep Learning</button>
         </div>
     </div>
 
-    <!-- UI: Speech Feedback -->
+    <!-- Feedback UI -->
     <div id="speech-feedback" class="fixed bottom-10 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
-        <div class="bg-white shadow-2xl rounded-full px-8 py-4 flex items-center gap-3 border-2" id="feedback-box">
+        <div class="bg-white shadow-2xl rounded-full px-8 py-5 flex items-center gap-4 border-2" id="feedback-box">
             <span id="feedback-icon" class="text-2xl"></span>
             <span id="feedback-text" class="font-bold text-base"></span>
         </div>
     </div>
 
     <script>
-        // Data Module
         const rawVocab = [
             { en: "comfort", zh: "安慰;慰藉;舒適", pos: "n/v", phrases: ["take comfort in (感到欣慰)", "comfort food (舒心食物)", "comfort zone (舒適圈)"], example: "Katie hugged the child to give him comfort after he fell." },
             { en: "anxious", zh: "焦慮的;擔心的", pos: "adj", phrases: ["wait anxiously (焦慮地等待)", "feel anxious about..."], example: "Veronica is always anxious when waiting for results." },
@@ -251,28 +233,20 @@
             { en: "disguise", zh: "假扮;喬裝;掩飾", pos: "v/n", phrases: ["disguise oneself as", "a blessing in disguise (因禍得福)", "identity (身分)"], example: "Fred disguised his identity on the phone." }
         ];
 
-        // App State
         let currentStage = 1;
         let currentWordIdx = 0;
         let userProgress = JSON.parse(localStorage.getItem('metabolism_progress')) || {};
         let stageWords = [];
-        let viewTracking = {}; // { word: { views: 0, listens: 0 } }
+        let viewTracking = {}; 
 
-        // Audio & Speech Setup
         const synth = window.speechSynthesis;
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         let recognition = SpeechRecognition ? new SpeechRecognition() : null;
 
-        if (recognition) {
-            recognition.lang = 'en-US';
-            recognition.interimResults = false;
-        }
-
-        // --- Core Logic ---
-
         function init() {
             if (!SpeechRecognition) {
-                document.getElementById('compat-warning').classList.remove('hidden');
+                const warn = document.getElementById('compat-warning');
+                if (warn) warn.classList.remove('hidden');
             }
             setStage(1);
             updateStats();
@@ -284,9 +258,10 @@
             const start = (num - 1) * 9;
             stageWords = rawVocab.slice(start, start + 9);
             
-            // Update UI buttons
-            document.getElementById('btn-stage-1').className = num === 1 ? "px-4 py-1 text-xs font-bold rounded-md transition-all bg-blue-600 text-white shadow-md shadow-blue-100" : "px-4 py-1 text-xs font-bold rounded-md transition-all text-slate-500 hover:bg-slate-300";
-            document.getElementById('btn-stage-2').className = num === 2 ? "px-4 py-1 text-xs font-bold rounded-md transition-all bg-blue-600 text-white shadow-md shadow-blue-100" : "px-4 py-1 text-xs font-bold rounded-md transition-all text-slate-500 hover:bg-slate-300";
+            const btn1 = document.getElementById('btn-stage-1');
+            const btn2 = document.getElementById('btn-stage-2');
+            if(btn1) btn1.className = num === 1 ? "px-4 py-1 text-xs font-bold rounded-md bg-blue-600 text-white shadow-md" : "px-4 py-1 text-xs font-bold rounded-md text-slate-500 hover:bg-slate-300";
+            if(btn2) btn2.className = num === 2 ? "px-4 py-1 text-xs font-bold rounded-md bg-blue-600 text-white shadow-md" : "px-4 py-1 text-xs font-bold rounded-md text-slate-500 hover:bg-slate-300";
             
             renderWord();
             updateProgress();
@@ -294,357 +269,263 @@
 
         function renderWord() {
             const word = stageWords[currentWordIdx];
-            document.getElementById('card-en').innerText = word.en;
-            document.getElementById('card-zh').innerText = word.zh;
-            document.getElementById('card-pos').innerText = word.pos;
-            document.getElementById('card-phonetic').innerText = `[${word.en}]`; 
-            document.getElementById('card-example').innerText = word.example;
+            if(!word) return;
+
+            safeSetText('card-en', word.en);
+            safeSetText('card-zh', word.zh);
+            safeSetText('card-pos', word.pos);
+            safeSetText('card-phonetic', `[${word.en}]`); 
+            safeSetText('card-example', word.example);
             
             const pList = document.getElementById('card-phrases');
-            pList.innerHTML = word.phrases.map(p => `<li>${p}</li>`).join('');
+            if(pList) pList.innerHTML = word.phrases.map(p => `<li>${p}</li>`).join('');
             
-            document.getElementById('card-index').innerText = `${currentWordIdx + 1} / ${stageWords.length}`;
-            document.getElementById('flashcard-inner').classList.remove('is-flipped');
+            safeSetText('card-index', `${currentWordIdx + 1} / ${stageWords.length}`);
+            const inner = document.getElementById('flashcard-inner');
+            if(inner) inner.classList.remove('is-flipped');
             
-            trackActivity(word.en, 'view');
+            if (!viewTracking[word.en]) viewTracking[word.en] = { views: 0, listens: 0 };
+            viewTracking[word.en].views++;
+            checkLearned(word.en);
         }
 
-        function trackActivity(wordEn, type) {
-            if (!viewTracking[wordEn]) viewTracking[wordEn] = { views: 0, listens: 0 };
-            if (type === 'view') viewTracking[wordEn].views++;
-            if (type === 'listen') viewTracking[wordEn].listens++;
-
+        function checkLearned(wordEn) {
             if (viewTracking[wordEn].views >= 2 && viewTracking[wordEn].listens >= 1) {
-                markAsLearned(wordEn);
+                if (!userProgress[wordEn]) {
+                    userProgress[wordEn] = { learned: true };
+                    localStorage.setItem('metabolism_progress', JSON.stringify(userProgress));
+                    updateProgress();
+                    updateStats();
+                }
             }
-        }
-
-        function markAsLearned(wordEn) {
-            if (!userProgress[wordEn]) {
-                userProgress[wordEn] = { learned: true, score: 0 };
-                saveProgress();
-                updateProgress();
-                updateStats();
-            }
-        }
-
-        function saveProgress() {
-            localStorage.setItem('metabolism_progress', JSON.stringify(userProgress));
         }
 
         function updateProgress() {
             const learnedCount = stageWords.filter(w => userProgress[w.en]).length;
             const percent = (learnedCount / stageWords.length) * 100;
-            document.getElementById('main-progress').style.width = `${percent}%`;
-            document.getElementById('progress-text').innerText = `Stage ${currentStage} Progress: ${Math.round(percent)}%`;
+            const bar = document.getElementById('main-progress');
+            if(bar) bar.style.width = `${percent}%`;
+            safeSetText('progress-text', `Stage ${currentStage} Progress: ${Math.round(percent)}%`);
+            safeSetText('stat-accuracy', `${Math.round((Object.keys(userProgress).length / rawVocab.length) * 100)}%`);
         }
 
         function updateStats() {
             const totalLearned = Object.keys(userProgress).length;
-            document.getElementById('stat-learned').innerText = totalLearned;
+            safeSetText('stat-learned', totalLearned);
             const list = document.getElementById('log-list');
-            list.innerHTML = rawVocab.map(w => {
-                const isLearned = userProgress[w.en];
-                return `
-                    <div class="flex items-center justify-between p-4 rounded-2xl bg-white border border-slate-100 shadow-sm transition-transform hover:scale-[1.01]">
-                        <span class="font-bold text-lg ${isLearned ? 'text-blue-600' : 'text-slate-500'}">${w.en}</span>
-                        <div class="flex items-center gap-3">
-                            <span class="text-xs text-slate-400 font-medium">${w.zh.split(';')[0]}</span>
-                            ${isLearned ? '<i class="fas fa-check-circle text-emerald-500 text-lg"></i>' : '<i class="far fa-circle text-slate-200 text-lg"></i>'}
+            if(list) {
+                list.innerHTML = rawVocab.map(w => {
+                    const learned = userProgress[w.en];
+                    return `<div class="flex items-center justify-between p-5 rounded-2xl bg-white border border-slate-100 shadow-sm transition-transform hover:scale-[1.01]">
+                        <span class="font-bold text-xl ${learned ? 'text-blue-600' : 'text-slate-400'}">${w.en}</span>
+                        <div class="flex items-center gap-4">
+                            <span class="text-xs text-slate-400 font-bold">${w.zh.split(';')[0]}</span>
+                            ${learned ? '<i class="fas fa-check-circle text-emerald-500 text-xl"></i>' : '<i class="far fa-circle text-slate-200 text-xl"></i>'}
                         </div>
-                    </div>
-                `;
-            }).join('');
+                    </div>`;
+                }).join('');
+            }
         }
-
-        // --- Interaction ---
 
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const targetTab = document.getElementById(`tab-${tabId}`);
+            if(targetTab) targetTab.classList.remove('hidden');
             
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.classList.remove('text-blue-600', 'active');
                 btn.classList.add('text-slate-400');
             });
             const activeBtn = document.querySelector(`[data-tab="${tabId}"]`);
-            activeBtn.classList.add('text-blue-600', 'active');
-            activeBtn.classList.remove('text-slate-400');
-            
+            if(activeBtn) {
+                activeBtn.classList.add('text-blue-600', 'active');
+                activeBtn.classList.remove('text-slate-400');
+            }
             if (tabId === 'log') updateStats();
         }
 
-        function flipCard() {
-            document.getElementById('flashcard-inner').classList.toggle('is-flipped');
+        function flipCard() { 
+            const el = document.getElementById('flashcard-inner');
+            if(el) el.classList.toggle('is-flipped'); 
         }
-
-        function nextWord() {
-            if (currentWordIdx < stageWords.length - 1) {
-                currentWordIdx++;
-                renderWord();
-            }
-        }
-
-        function prevWord() {
-            if (currentWordIdx > 0) {
-                currentWordIdx--;
-                renderWord();
-            }
-        }
+        function nextWord() { if (currentWordIdx < stageWords.length - 1) { currentWordIdx++; renderWord(); } }
+        function prevWord() { if (currentWordIdx > 0) { currentWordIdx--; renderWord(); } }
 
         function speakCurrentWord(e) {
             if (e) e.stopPropagation();
             const word = stageWords[currentWordIdx].en;
             const utter = new SpeechSynthesisUtterance(word);
-            utter.lang = 'en-US';
-            utter.rate = 0.8;
+            utter.lang = 'en-US'; utter.rate = 0.8;
             synth.speak(utter);
-            trackActivity(word, 'listen');
+            if (!viewTracking[word]) viewTracking[word] = { views: 0, listens: 0 };
+            viewTracking[word].listens++;
+            checkLearned(word);
         }
 
-        // --- Speech Recognition ---
-
         function startRecognition(e) {
-            if (e) e.stopPropagation();
             if (!recognition) return;
-
+            recognition.start();
             const btn = document.getElementById('record-btn');
             const pulse = document.getElementById('record-pulse');
-            const target = stageWords[currentWordIdx].en.toLowerCase();
-
-            btn.classList.add('border-rose-500');
-            pulse.classList.remove('hidden');
-
-            recognition.start();
-
+            if(btn) btn.classList.add('bg-rose-50', 'border-rose-500');
+            if(pulse) pulse.classList.remove('hidden');
             recognition.onresult = (event) => {
                 const result = event.results[0][0].transcript.toLowerCase();
-                let feedback = "";
-                let color = "";
-                let icon = "";
-
-                if (result.includes(target) || target.includes(result)) {
-                    feedback = "Excellent! 非常棒";
-                    color = "border-emerald-500 text-emerald-600";
-                    icon = "⭐";
-                } else {
-                    feedback = "Try again! 再試一次";
-                    color = "border-amber-500 text-amber-600";
-                    icon = "🎙️";
-                }
-                showSpeechFeedback(feedback, icon, color);
+                const target = stageWords[currentWordIdx].en.toLowerCase();
+                const isMatch = result.includes(target) || target.includes(result);
+                showSpeechFeedback(isMatch ? "Excellent!" : "Try again!", isMatch ? "⭐" : "🎙️", isMatch ? "border-emerald-500" : "border-amber-500");
             };
-
             recognition.onend = () => {
-                btn.classList.remove('border-rose-500');
-                pulse.classList.add('hidden');
+                if(btn) btn.classList.remove('bg-rose-50', 'border-rose-500');
+                if(pulse) pulse.classList.add('hidden');
             };
         }
 
         function showSpeechFeedback(text, icon, colorClass) {
             const box = document.getElementById('speech-feedback');
             const inner = document.getElementById('feedback-box');
-            document.getElementById('feedback-text').innerText = text;
-            document.getElementById('feedback-icon').innerText = icon;
-            
-            inner.className = `bg-white shadow-2xl rounded-full px-8 py-4 flex items-center gap-3 border-2 ${colorClass}`;
-            box.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
-            
-            setTimeout(() => {
-                box.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
-            }, 2500);
+            safeSetText('feedback-text', text);
+            safeSetText('feedback-icon', icon);
+            if(inner) inner.className = `bg-white shadow-2xl rounded-full px-8 py-5 flex items-center gap-4 border-2 ${colorClass}`;
+            if(box) {
+                box.classList.remove('opacity-0', 'translate-y-4');
+                setTimeout(() => box.classList.add('opacity-0', 'translate-y-4'), 2500);
+            }
         }
-
-        // --- Games Module ---
-
-        let gameType = 0;
-        let score = 0;
 
         function startGame(type) {
-            gameType = type;
-            document.getElementById('game-menu').classList.add('hidden');
-            document.getElementById('game-arena').classList.remove('hidden');
-            
-            if (type === 1) startLevel1();
-            if (type === 2) startLevel2();
-            if (type === 3) startLevel3();
-        }
+            const menu = document.getElementById('game-menu');
+            const arena = document.getElementById('game-arena');
+            if(menu) menu.classList.add('hidden');
+            if(arena) arena.classList.remove('hidden');
+            const content = document.getElementById('arena-content');
+            let gScore = 0;
 
-        function exitGame() {
-            document.getElementById('game-menu').classList.remove('hidden');
-            document.getElementById('game-arena').classList.add('hidden');
-        }
-
-        // Level 1: Speed Quiz (Enhanced Font Sizes)
-        function startLevel1() {
-            score = 0;
-            let count = 0;
-            const arena = document.getElementById('arena-content');
-            
-            function nextQuiz() {
-                if (count >= 10) {
-                    showEndModal("太快了！", score, "你是單字閃電俠！");
-                    return;
-                }
-                const correct = stageWords[Math.floor(Math.random() * stageWords.length)];
-                let options = [correct.zh];
-                while(options.length < 4) {
-                    const r = rawVocab[Math.floor(Math.random() * rawVocab.length)].zh;
-                    if(!options.includes(r)) options.push(r);
-                }
-                options.sort(() => Math.random() - 0.5);
-
-                arena.innerHTML = `
-                    <div class="text-center space-y-10 animate-fade-in py-4">
-                        <div class="text-sm font-bold text-slate-400 tracking-widest uppercase">Question ${count+1} / 10</div>
-                        <h2 class="text-5xl md:text-6xl font-bold text-blue-600 drop-shadow-sm">${correct.en}</h2>
-                        <div class="grid grid-cols-1 gap-4 max-w-md mx-auto">
-                            ${options.map(opt => `
-                                <button onclick="checkL1('${opt}', '${correct.zh}', this)" class="w-full p-5 rounded-3xl bg-slate-50 border-2 border-slate-100 hover:border-blue-500 text-xl font-bold transition-all shadow-sm active:scale-95">${opt}</button>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-                count++;
-            }
-            window.checkL1 = (selected, correct, btn) => {
-                if (selected === correct) {
-                    score += 10;
-                    btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500', 'shadow-emerald-200');
-                } else {
-                    btn.classList.add('bg-rose-500', 'text-white', 'border-rose-500', 'animate-shake', 'shadow-rose-200');
-                    if (window.navigator.vibrate) window.navigator.vibrate(100);
-                }
-                setTimeout(nextQuiz, 600);
-            };
-            nextQuiz();
-        }
-
-        // Level 2: Matching
-        function startLevel2() {
-            const arena = document.getElementById('arena-content');
-            const items = [];
-            const sub = [...stageWords].sort(() => Math.random() - 0.5).slice(0, 6);
-            sub.forEach(w => {
-                items.push({ val: w.en, match: w.zh, type: 'en' });
-                items.push({ val: w.zh, match: w.en, type: 'zh' });
-            });
-            items.sort(() => Math.random() - 0.5);
-
-            let selected = null;
-            let pairs = 0;
-
-            arena.innerHTML = `
-                <div class="grid grid-cols-3 gap-3">
-                    ${items.map((item, i) => `
-                        <div onclick="checkL2(${i}, this)" class="aspect-square bg-white border-2 border-slate-100 rounded-3xl flex items-center justify-center p-3 text-center text-xs sm:text-sm md:text-base font-bold cursor-pointer transition-all shadow-sm hover:shadow-md active:scale-95" data-val="${item.val}" data-match="${item.match}">
-                            ${item.val.split(';')[0]}
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-
-            window.checkL2 = (idx, el) => {
-                if (el.classList.contains('opacity-0') || el.classList.contains('bg-blue-600')) return;
-                
-                el.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
-                
-                if (!selected) {
-                    selected = el;
-                } else {
-                    if (selected.dataset.val === el.dataset.match) {
-                        setTimeout(() => {
-                            selected.classList.add('opacity-0', 'pointer-events-none');
-                            el.classList.add('opacity-0', 'pointer-events-none');
-                            selected = null;
-                            pairs++;
-                            if(pairs === 6) showEndModal("完美記憶！", 100, "你擁有過目不忘的能力！");
-                        }, 400);
-                    } else {
-                        setTimeout(() => {
-                            selected.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
-                            el.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
-                            selected = null;
-                        }, 500);
+            if (type === 1) { // Speed Quiz
+                let count = 0;
+                const nextQ = () => {
+                    if (count >= 10) { showEndModal("太快了！", gScore, "你是單字閃電俠！"); return; }
+                    const correct = stageWords[Math.floor(Math.random()*stageWords.length)];
+                    let opts = [correct.zh];
+                    while(opts.length < 4) {
+                        const r = rawVocab[Math.floor(Math.random()*rawVocab.length)].zh;
+                        if(!opts.includes(r)) opts.push(r);
                     }
-                }
-            };
-        }
-
-        // Level 3: Spelling Master
-        function startLevel3() {
-            score = 0;
-            let count = 0;
-            const arena = document.getElementById('arena-content');
-
-            function nextSpelling() {
-                if (count >= 5) {
-                    showEndModal("拼字大師！", score, "你的拼字無懈可擊！");
-                    return;
-                }
-                const correct = stageWords[Math.floor(Math.random() * stageWords.length)];
-                
-                arena.innerHTML = `
-                    <div class="text-center space-y-8 max-w-md mx-auto">
-                        <div class="text-sm font-bold text-slate-400 tracking-widest uppercase">Spelling ${count+1} / 5</div>
-                        <div class="text-5xl text-emerald-500 cursor-pointer transition-transform hover:scale-110 active:scale-90" onclick="speakWord('${correct.en}')">
-                            <i class="fas fa-volume-up"></i>
+                    opts.sort(() => Math.random() - 0.5);
+                    if(content) content.innerHTML = `<div class="text-center space-y-10 py-4 animate-fade-in">
+                        <h2 class="text-7xl font-bold text-blue-600 drop-shadow-sm">${correct.en}</h2>
+                        <div class="grid gap-4 max-w-md mx-auto">
+                            ${opts.map(o => `<button onclick="checkL1('${o}','${correct.zh}',this)" class="p-6 rounded-3xl bg-slate-50 border-2 text-2xl font-bold shadow-sm active:scale-95 transition-all hover:border-blue-500">${o}</button>`).join('')}
                         </div>
-                        <p class="text-2xl font-bold text-slate-700">${correct.zh.split(';')[0]}</p>
-                        <input type="text" id="spell-input" autofocus class="w-full p-5 border-2 border-slate-200 rounded-3xl text-center text-3xl font-bold focus:border-blue-500 outline-none shadow-inner" placeholder="..." autocomplete="off">
-                        <button onclick="checkL3('${correct.en}')" class="w-full bg-slate-900 text-white py-5 rounded-3xl font-bold text-lg shadow-xl shadow-slate-200 active:scale-95">送出 Submit</button>
-                    </div>
-                `;
-                document.getElementById('spell-input').focus();
-                count++;
+                    </div>`;
+                    count++;
+                };
+                window.checkL1 = (s, c, b) => {
+                    if (s === c) { gScore += 10; b.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500'); }
+                    else { b.classList.add('bg-rose-500', 'text-white', 'border-rose-500', 'animate-shake'); if(navigator.vibrate) navigator.vibrate(100); }
+                    setTimeout(nextQ, 600);
+                };
+                nextQ();
+            } 
+            else if (type === 2) { // Matching
+                gScore = 100;
+                const sub = [...stageWords].sort(() => Math.random() - 0.5).slice(0, 6);
+                let items = [];
+                sub.forEach((w, idx) => {
+                    items.push({ text: w.en, pairId: idx });
+                    items.push({ text: w.zh.split(';')[0], pairId: idx });
+                });
+                items.sort(() => Math.random() - 0.5);
+                if(content) content.innerHTML = `<div class="mb-6 text-center animate-fade-in"><span id="l2-score" class="text-indigo-600 font-bold text-xl bg-indigo-50 px-6 py-2 rounded-full border border-indigo-100 shadow-sm">Score: 100</span></div>
+                    <div class="grid grid-cols-3 gap-3 md:gap-4">
+                        ${items.map((it, i) => `<div onclick="checkL2(${i}, ${it.pairId}, this)" class="aspect-square bg-white border-2 rounded-3xl flex items-center justify-center p-3 text-center text-xl sm:text-3xl font-black cursor-pointer shadow-sm transition-all active:scale-95 leading-tight overflow-hidden hover:shadow-md border-slate-100">${it.text}</div>`).join('')}
+                    </div>`;
+
+                let selEl = null, selId = null, pairs = 0;
+                window.checkL2 = (idx, pId, el) => {
+                    if (el.classList.contains('opacity-0') || el === selEl) return;
+                    el.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600', 'scale-105');
+                    if (selEl === null) { selEl = el; selId = pId; } 
+                    else {
+                        if (selId === pId) { // Match
+                            setTimeout(() => { 
+                                selEl.classList.add('opacity-0', 'pointer-events-none'); 
+                                el.classList.add('opacity-0', 'pointer-events-none'); 
+                                selEl = null; selId = null; pairs++;
+                                if (pairs === 6) showEndModal("完美記憶！", gScore, "記憶力驚人！");
+                            }, 400);
+                        } else { // Fail
+                            gScore = Math.max(0, gScore - 5);
+                            const sDisplay = document.getElementById('l2-score');
+                            if(sDisplay) sDisplay.innerText = `Score: ${gScore}`;
+                            setTimeout(() => {
+                                selEl.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600', 'scale-105');
+                                el.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600', 'scale-105');
+                                el.classList.add('animate-shake'); selEl = null; selId = null;
+                                setTimeout(() => el.classList.remove('animate-shake'), 400);
+                            }, 500);
+                        }
+                    }
+                };
             }
-            
-            window.speakWord = (w) => {
-                const u = new SpeechSynthesisUtterance(w);
-                u.lang = 'en-US';
-                synth.speak(u);
-            }
-
-            window.checkL3 = (ans) => {
-                const input = document.getElementById('spell-input');
-                if (input.value.trim().toLowerCase() === ans.toLowerCase()) {
-                    score += 20;
-                    input.classList.add('border-emerald-500', 'bg-emerald-50');
-                    setTimeout(nextSpelling, 800);
-                } else {
-                    input.classList.add('border-rose-500', 'animate-shake');
-                    if (window.navigator.vibrate) window.navigator.vibrate([100, 50, 100]);
-                    setTimeout(() => input.classList.remove('border-rose-500', 'animate-shake'), 1000);
-                }
-            };
-            nextSpelling();
-        }
-
-        // UI Helpers
-        function showEndModal(title, score, msg) {
-            document.getElementById('modal-title').innerText = title;
-            document.getElementById('modal-score').innerText = `Score: ${score}`;
-            document.getElementById('modal-msg').innerText = msg;
-            document.getElementById('score-modal').classList.remove('hidden');
-        }
-
-        function closeModal() {
-            document.getElementById('score-modal').classList.add('hidden');
-            exitGame();
-        }
-
-        function resetAllData() {
-            if (confirm("確定要重置所有學習進度嗎？此操作無法恢復。")) {
-                localStorage.removeItem('metabolism_progress');
-                userProgress = {};
-                viewTracking = {};
-                updateProgress();
-                updateStats();
-                location.reload();
+            else if (type === 3) { // Spelling
+                let count = 0;
+                const nextS = () => {
+                    if (count >= 5) { showEndModal("拼字大師！", gScore, "無懈可擊！"); return; }
+                    const correct = stageWords[Math.floor(Math.random()*stageWords.length)];
+                    if(content) content.innerHTML = `<div class="text-center space-y-8 max-w-md mx-auto animate-fade-in">
+                        <div onclick="speakWord('${correct.en}')" class="text-7xl text-emerald-500 cursor-pointer transition-transform hover:scale-110 active:scale-90"><i class="fas fa-volume-up"></i></div>
+                        <p class="text-3xl font-bold text-slate-700">${correct.zh.split(';')[0]}</p>
+                        <input type="text" id="spell-input" autofocus class="w-full p-6 border-2 rounded-3xl text-center text-3xl font-bold focus:border-blue-500 outline-none shadow-inner" autocomplete="off" placeholder="...">
+                        <button onclick="checkL3('${correct.en}')" class="w-full bg-slate-900 text-white py-5 rounded-3xl font-bold text-xl shadow-xl active:scale-95 transition-all">送出 Submit</button>
+                    </div>`;
+                    const input = document.getElementById('spell-input');
+                    if(input) input.focus();
+                    count++;
+                };
+                window.checkL3 = (ans) => {
+                    const inp = document.getElementById('spell-input');
+                    if(!inp) return;
+                    if (inp.value.trim().toLowerCase() === ans.toLowerCase()) { gScore += 20; inp.classList.add('border-emerald-500', 'bg-emerald-50'); setTimeout(nextS, 800); }
+                    else { inp.classList.add('border-rose-500', 'animate-shake'); if(navigator.vibrate) navigator.vibrate([100,50,100]); }
+                };
+                window.speakWord = (w) => { synth.speak(new SpeechSynthesisUtterance(w)); };
+                nextS();
             }
         }
 
-        // Start
+        function exitGame() { 
+            const menu = document.getElementById('game-menu');
+            const arena = document.getElementById('game-arena');
+            if(menu) menu.classList.remove('hidden'); 
+            if(arena) arena.classList.add('hidden'); 
+        }
+
+        function showEndModal(t, s, m) {
+            safeSetText('modal-title', t);
+            safeSetText('modal-score', `Score: ${s}`);
+            safeSetText('modal-msg', m);
+            const modal = document.getElementById('score-modal');
+            if(modal) modal.classList.remove('hidden');
+        }
+
+        function closeModal() { 
+            const modal = document.getElementById('score-modal');
+            if(modal) modal.classList.add('hidden'); 
+            exitGame(); 
+        }
+
+        function resetAllData() { 
+            if (confirm("確定重置進度？此操作無法恢復。")) { 
+                localStorage.clear(); location.reload(); 
+            } 
+        }
+
+        function safeSetText(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.innerText = text;
+        }
+
         window.onload = init;
     </script>
 </body>
